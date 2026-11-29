@@ -471,3 +471,63 @@ microsoft-sharepoint:
       method: patch
       path: "/sites/{site-id}/lists/{list-id}/items/{listItem-id}/fields"
       summary: Update a list item's column values.
+microsoft-entra-id:
+  name: Microsoft Entra ID
+  title: Microsoft Entra ID
+  about: Read the signed-in person's profile and direct directory memberships.
+  scopes:
+  - User.Read
+  operations:
+    get_my_profile:
+      method: get
+      path: "/me"
+      summary: Read the signed-in person's directory profile.
+    list_my_memberships:
+      method: get
+      path: "/me/memberOf"
+      summary: List the signed-in person's direct group, role and administrative unit memberships.
+microsoft-people:
+  name: Microsoft People
+  title: Microsoft People
+  about: Find people relevant to the signed-in person through Microsoft Graph.
+  scopes:
+  - People.Read
+  operations:
+    list_people:
+      method: get
+      path: "/me/people"
+      summary: List people relevant to the signed-in person. Use $search to narrow by name.
+microsoft-planner:
+  name: Microsoft Planner
+  title: Microsoft Planner
+  about: Read the signed-in person's assigned tasks and tasks in accessible plans.
+  scopes:
+  - Tasks.Read
+  operations:
+    list_my_tasks:
+      method: get
+      path: "/me/planner/tasks"
+      summary: List Planner tasks assigned to the signed-in person.
+    list_plan_tasks:
+      method: get
+      path: "/planner/plans/{plannerPlan-id}/tasks"
+      summary: List tasks in a plan the signed-in person can access.
+microsoft-onenote:
+  name: Microsoft OneNote
+  title: Microsoft OneNote
+  about: Read the signed-in person's OneNote notebooks, sections and page metadata.
+  scopes:
+  - Notes.Read
+  operations:
+    list_notebooks:
+      method: get
+      path: "/me/onenote/notebooks"
+      summary: List the signed-in person's OneNote notebooks.
+    list_sections:
+      method: get
+      path: "/me/onenote/sections"
+      summary: List the signed-in person's OneNote sections.
+    list_pages:
+      method: get
+      path: "/me/onenote/pages"
+      summary: List OneNote page titles, identifiers and links.
