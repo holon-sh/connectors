@@ -392,3 +392,82 @@ microsoft-excel:
       method: post
       path: "/drives/{drive-id}/items/{driveItem-id}/workbook/closeSession"
       summary: Close a workbook session.
+microsoft-sharepoint:
+  name: SharePoint
+  title: Microsoft SharePoint
+  about: Find SharePoint sites, read and edit their lists, and browse their document libraries through Microsoft Graph.
+  scopes:
+  - Sites.ReadWrite.All
+  operations:
+    search_sites:
+      method: get
+      path: "/sites"
+      summary: Find sites by keyword with $search.
+    list_followed_sites:
+      method: get
+      path: "/me/followedSites"
+      summary: List the sites the signed-in person follows.
+    get_site:
+      method: get
+      path: "/sites/{site-id}"
+      summary: Get one site. The id can be root, a site id, or hostname:/sites/path such as contoso.sharepoint.com:/sites/marketing.
+    list_subsites:
+      method: get
+      path: "/sites/{site-id}/sites"
+      summary: List a site's subsites.
+    list_site_drives:
+      method: get
+      path: "/sites/{site-id}/drives"
+      summary: List a site's document libraries.
+    get_site_drive:
+      method: get
+      path: "/sites/{site-id}/drive"
+      summary: Get a site's default document library, including its id.
+    list_folder:
+      method: get
+      path: "/drives/{drive-id}/items/{driveItem-id}/children"
+      summary: List what a folder in a document library contains. Use root as the item id for the top folder.
+    get_file:
+      method: get
+      path: "/drives/{drive-id}/items/{driveItem-id}"
+      summary: Get a file or folder in a document library.
+    download_file:
+      method: get
+      path: "/drives/{drive-id}/items/{driveItem-id}/content"
+      summary: Download a file's content. Only text content comes back through the gateway.
+    list_lists:
+      method: get
+      path: "/sites/{site-id}/lists"
+      summary: List a site's lists and document libraries.
+    create_list:
+      method: post
+      path: "/sites/{site-id}/lists"
+      summary: Create a list on a site.
+    get_list:
+      method: get
+      path: "/sites/{site-id}/lists/{list-id}"
+      summary: Get one list. The list's display name works as the id.
+    list_list_columns:
+      method: get
+      path: "/sites/{site-id}/lists/{list-id}/columns"
+      summary: List a list's columns.
+    list_items:
+      method: get
+      path: "/sites/{site-id}/lists/{list-id}/items"
+      summary: List a list's items. Add $expand=fields to include their column values.
+    create_list_item:
+      method: post
+      path: "/sites/{site-id}/lists/{list-id}/items"
+      summary: Add an item to a list, with its column values under fields.
+    get_list_item:
+      method: get
+      path: "/sites/{site-id}/lists/{list-id}/items/{listItem-id}"
+      summary: Get one list item. Add $expand=fields to include its column values.
+    delete_list_item:
+      method: delete
+      path: "/sites/{site-id}/lists/{list-id}/items/{listItem-id}"
+      summary: Delete a list item.
+    update_list_item:
+      method: patch
+      path: "/sites/{site-id}/lists/{list-id}/items/{listItem-id}/fields"
+      summary: Update a list item's column values.
