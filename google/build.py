@@ -29,7 +29,7 @@ def response_schema(source, definitions, schemas):
             schemas[name] = {}
             schemas[name] = response_schema(definitions[name], definitions, schemas)
         return {"$ref": "#/components/schemas/" + name}
-    result = {k: source[k] for k in ("type", "description", "enum") if k in source}
+    result = {k: source[k] for k in ("type", "description") if k in source}
     if "properties" in source:
         result["properties"] = {
             k: response_schema(v, definitions, schemas) for k, v in source["properties"].items()
