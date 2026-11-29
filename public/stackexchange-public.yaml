@@ -1,0 +1,64 @@
+openapi: 3.0.3
+info:
+  title: Stack Exchange public questions
+  version: "2.3"
+  description: Browse Stack Exchange sites and public questions within the anonymous API quota.
+externalDocs:
+  url: https://api.stackexchange.com/docs
+servers:
+  - url: https://api.stackexchange.com/2.3
+paths:
+  /sites:
+    get:
+      operationId: list_sites
+      summary: List Stack Exchange sites and their API site names.
+      parameters:
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/pageSize"
+      responses:
+        "200":
+          $ref: "#/components/responses/page"
+  /questions:
+    get:
+      operationId: list_questions
+      summary: List public questions from a site, optionally filtered by tags.
+      parameters:
+        - $ref: "#/components/parameters/site"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/pageSize"
+        - name: tagged
+          in: query
+          description: One tag or up to five tags separated by semicolons.
+          schema: {type: string}
+      responses:
+        "200":
+          $ref: "#/components/responses/page"
+components:
+  parameters:
+    site:
+      name: site
+      in: query
+      required: true
+      description: API site name such as stackoverflow.
+      schema: {type: string}
+    page:
+      name: page
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 25}
+    pageSize:
+      name: pagesize
+      in: query
+      schema: {type: integer, minimum: 0, maximum: 100}
+  responses:
+    page:
+      description: A results page, pagination and quota information.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              items: {type: array, items: {type: object}}
+              has_more: {type: boolean}
+              backoff: {type: integer}
+              quota_remaining: {type: integer}
+              quota_max: {type: integer}

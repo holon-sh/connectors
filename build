@@ -26,3 +26,4 @@ for api in $(python3 -c 'import json; print(" ".join(a["discovery"] for a in jso
   fetch "googleapis/discovery-artifact-manager/$discovery/discoveries/$api.json" "google-$discovery/$api.json"
 done
 python3 google/build.py ".cache/google-$discovery" "$out"
+cp public/*.yaml "$out/"

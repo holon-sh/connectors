@@ -1,0 +1,70 @@
+openapi: 3.0.3
+info:
+  title: Bitbucket Cloud public repositories
+  version: "2.0"
+  description: Browse public Bitbucket repositories and their pull requests.
+externalDocs:
+  url: https://developer.atlassian.com/cloud/bitbucket/rest/api-group-repositories/
+servers:
+  - url: https://api.bitbucket.org/2.0
+paths:
+  /repositories/{workspace}:
+    get:
+      operationId: list_repositories
+      summary: List public repositories in a workspace.
+      parameters:
+        - $ref: "#/components/parameters/workspace"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/pageLength"
+      responses:
+        "200":
+          $ref: "#/components/responses/page"
+  /repositories/{workspace}/{repo_slug}:
+    get:
+      operationId: get_repository
+      summary: Read a public repository by workspace and slug.
+      parameters:
+        - $ref: "#/components/parameters/workspace"
+        - $ref: "#/components/parameters/slug"
+      responses:
+        "200":
+          description: Repository details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uuid: {type: string}
+                  full_name: {type: string}
+                  is_private: {type: boolean}
+  /repositories/{workspace}/{repo_slug}/pullrequests:
+    get:
+      operationId: list_pull_requests
+      summary: List a public repository's pull requests. Defaults to open requests.
+      parameters:
+        - $ref: "#/components/parameters/workspace"
+        - $ref: "#/components/parameters/slug"
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/pageLength"
+        - name: state
+          in: query
+          schema: {type: string, enum: [OPEN, MERGED, DECLINED, SUPERSEDED]}
+      responses:
+        "200":
+          $ref: "#/components/responses/page"
+components:
+  parameters:
+    workspace: {name: workspace, in: path, required: true, schema: {type: string}}
+    slug: {name: repo_slug, in: path, required: true, schema: {type: string}}
+    page: {name: page, in: query, schema: {type: integer, minimum: 1}}
+    pageLength: {name: pagelen, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+  responses:
+    page:
+      description: A page of records with a next link when more results are available.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              values: {type: array, items: {type: object}}
+              next: {type: string}
