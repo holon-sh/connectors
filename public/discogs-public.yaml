@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Discogs public music database
+  version: "1"
+  description: Look up public artists, labels and releases by Discogs ID.
+externalDocs:
+  url: https://www.discogs.com/developers/
+servers:
+  - url: https://api.discogs.com
+paths:
+  /artists/{id}:
+    get:
+      operationId: get_artist
+      summary: Read an artist's profile.
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          $ref: "#/components/responses/profile"
+  /labels/{id}:
+    get:
+      operationId: get_label
+      summary: Read a record label's profile.
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          $ref: "#/components/responses/profile"
+  /releases/{id}:
+    get:
+      operationId: get_release
+      summary: Read release details.
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Music release.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: {type: integer}
+                  title: {type: string}
+                  year: {type: integer}
+                  uri: {type: string}
+components:
+  parameters:
+    id: {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+  responses:
+    profile:
+      description: Public profile.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id: {type: integer}
+              name: {type: string}
+              profile: {type: string}
+              uri: {type: string}
