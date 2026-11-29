@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: Ollama Cloud model catalog
+  version: "1"
+externalDocs:
+  url: https://docs.ollama.com/api/tags
+servers:
+  - url: https://ollama.com/api
+paths:
+  /tags:
+    get:
+      operationId: list_models
+      summary: List models available from Ollama Cloud.
+      responses:
+        "200":
+          description: Available models and their metadata.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  models:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name: {type: string}
+                        model: {type: string}
+                        digest: {type: string}
+                        capabilities: {type: array, items: {type: string}}
