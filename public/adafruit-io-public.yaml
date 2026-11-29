@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: Adafruit IO public feeds
+  version: "2"
+  description: Read public feeds and their data on Adafruit IO.
+externalDocs:
+  url: https://io.adafruit.com/api/docs/
+servers:
+  - url: https://io.adafruit.com/api/v2
+paths:
+  /{username}/feeds:
+    get:
+      operationId: list_public_feeds
+      summary: List the public feeds owned by a user.
+      parameters:
+        - $ref: "#/components/parameters/username"
+      responses:
+        "200":
+          description: Public feeds.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/feed"}
+  /{username}/feeds/{feed_key}:
+    get:
+      operationId: get_public_feed
+      summary: Read a public feed's metadata.
+      parameters:
+        - $ref: "#/components/parameters/username"
+        - $ref: "#/components/parameters/feedKey"
+      responses:
+        "200":
+          description: Feed metadata.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/feed"}
+  /{username}/feeds/{feed_key}/data:
+    get:
+      operationId: list_feed_data
+      summary: Read recent observations from a public feed.
+      parameters:
+        - $ref: "#/components/parameters/username"
+        - $ref: "#/components/parameters/feedKey"
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 1000}
+      responses:
+        "200":
+          description: Observations in the feed.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: {type: string}
+                    value: {type: string}
+                    created_at: {type: string}
+components:
+  parameters:
+    username: {name: username, in: path, required: true, schema: {type: string}}
+    feedKey: {name: feed_key, in: path, required: true, schema: {type: string}}
+  schemas:
+    feed:
+      type: object
+      properties:
+        id: {type: integer}
+        key: {type: string}
+        name: {type: string}
