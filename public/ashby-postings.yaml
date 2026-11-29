@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: Ashby public job postings
+  version: "1"
+  description: Read published Ashby job board postings.
+externalDocs:
+  url: https://developers.ashbyhq.com/docs/public-job-posting-api
+servers:
+  - url: https://api.ashbyhq.com/posting-api
+paths:
+  /job-board/{board}:
+    get:
+      operationId: list_postings
+      summary: List published postings using the board name from its Ashby jobs URL.
+      parameters:
+        - name: board
+          in: path
+          required: true
+          schema: {type: string}
+        - name: includeCompensation
+          in: query
+          schema: {type: boolean}
+      responses:
+        "200":
+          description: Jobs published to the requested board.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  jobs:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        title: {type: string}
+                        jobUrl: {type: string}
+                        applyUrl: {type: string}

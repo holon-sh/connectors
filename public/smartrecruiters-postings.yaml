@@ -1,0 +1,44 @@
+openapi: 3.0.3
+info:
+  title: SmartRecruiters public postings
+  version: v1
+  description: Read a company's published jobs on SmartRecruiters.
+externalDocs:
+  url: https://developers.smartrecruiters.com/docs/posting-api
+servers:
+  - url: https://api.smartrecruiters.com/v1
+paths:
+  /companies/{companyIdentifier}/postings:
+    get:
+      operationId: list_postings
+      summary: List published jobs with pagination and an optional search term.
+      parameters:
+        - name: companyIdentifier
+          in: path
+          required: true
+          schema: {type: string}
+        - name: q
+          in: query
+          schema: {type: string}
+        - name: offset
+          in: query
+          schema: {type: integer, minimum: 0}
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100}
+      responses:
+        "200":
+          description: Published postings and their total count.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalFound: {type: integer}
+                  content:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        name: {type: string}
