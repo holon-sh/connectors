@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: Coinranking public market data
+  version: "1"
+externalDocs:
+  url: https://coinranking.com/api/documentation
+servers:
+  - url: https://api.coinranking.com/v2
+paths:
+  /coins:
+    get:
+      operationId: list_coins
+      summary: List ranked cryptocurrencies and their market prices.
+      parameters:
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: offset, in: query, schema: {type: integer, minimum: 0}}
+        - {name: search, in: query, schema: {type: string}}
+      responses:
+        "200":
+          description: Ranked coins.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      coins:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            uuid: {type: string}
+                            name: {type: string}
+                            symbol: {type: string}
+                            price: {type: string, nullable: true}
+  /stats:
+    get:
+      operationId: get_market_stats
+      summary: Read global cryptocurrency market statistics.
+      responses:
+        "200":
+          description: Market totals and trading volume.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      totalCoins: {type: integer}
+                      totalMarkets: {type: integer}
+                      totalMarketCap: {type: string}
+                      total24hVolume: {type: string}

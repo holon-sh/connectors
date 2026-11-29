@@ -1,0 +1,31 @@
+openapi: 3.0.3
+info:
+  title: IPLocate public IP lookup
+  version: "1"
+externalDocs:
+  url: https://www.iplocate.io/docs
+servers:
+  - url: https://iplocate.io/api
+paths:
+  /lookup/{ip}:
+    get:
+      operationId: lookup_ip
+      summary: Look up the geographic location and network of a public IPv4 or IPv6 address.
+      parameters:
+        - {name: ip, in: path, required: true, schema: {type: string}}
+      responses:
+        "200":
+          description: IP location and network metadata.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ip: {type: string}
+                  country_code: {type: string, nullable: true}
+                  asn:
+                    type: object
+                    nullable: true
+                    properties:
+                      asn: {type: string}
+                      name: {type: string, nullable: true}
