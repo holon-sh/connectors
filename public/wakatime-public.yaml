@@ -1,0 +1,65 @@
+openapi: 3.0.3
+info:
+  title: WakaTime public coding statistics
+  version: "1"
+externalDocs:
+  url: https://wakatime.com/developers
+servers:
+  - url: https://api.wakatime.com/api/v1
+paths:
+  /stats/{range}:
+    get:
+      operationId: get_aggregate_stats
+      summary: Read aggregate coding statistics for the last seven days or a past calendar year since 2013.
+      parameters:
+        - name: range
+          in: path
+          required: true
+          schema: {type: string, pattern: '^(last_7_days|[0-9]{4})$'}
+      responses:
+        "200":
+          description: Aggregate statistics by language, editor and operating system.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      total: {type: object}
+                      languages: {type: array, items: {type: object}}
+                      editors: {type: array, items: {type: object}}
+                      operating_systems: {type: array, items: {type: object}}
+  /leaders:
+    get:
+      operationId: list_leaders
+      summary: List a page of the public coding activity leaderboard.
+      parameters:
+        - name: page
+          in: query
+          schema: {type: integer, minimum: 1}
+        - name: language
+          in: query
+          schema: {type: string}
+        - name: country_code
+          in: query
+          schema: {type: string}
+      responses:
+        "200":
+          description: Public rankings and pagination.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  page: {type: integer}
+                  total_pages: {type: integer}
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        rank: {type: integer}
+                        user: {type: object}
+                        running_total: {type: object}

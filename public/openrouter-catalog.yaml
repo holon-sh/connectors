@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: OpenRouter model routing catalog
+  version: "1"
+externalDocs:
+  url: https://openrouter.ai/docs/api/api-reference/endpoints/list-endpoints
+servers:
+  - url: https://openrouter.ai/api/v1
+paths:
+  /providers:
+    get:
+      operationId: list_providers
+      summary: List OpenRouter inference providers and their identifiers.
+      responses:
+        "200":
+          description: Public provider directory.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name: {type: string}
+                        slug: {type: string}
+  /models/{author}/{slug}/endpoints:
+    get:
+      operationId: list_model_endpoints
+      summary: List the available providers, pricing and routing details for a model.
+      parameters:
+        - name: author
+          in: path
+          required: true
+          schema: {type: string}
+        - name: slug
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        "200":
+          description: Model details and available endpoints.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id: {type: string}
+                      name: {type: string}
+                      endpoints:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            provider_name: {type: string}
+                            pricing: {type: object}
