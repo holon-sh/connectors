@@ -1,0 +1,56 @@
+{
+  "google-analytics": {
+    "discovery": "analyticsadmin.v1beta",
+    "scope": "analytics.readonly",
+    "methods": {
+      "list_account_summaries": "accountSummaries.list",
+      "list_accounts": "accounts.list",
+      "list_properties": "properties.list"
+    }
+  },
+  "google-cloud-storage": {
+    "discovery": "storage.v1",
+    "scope": "devstorage.read_only",
+    "methods": {
+      "list_buckets": "buckets.list",
+      "get_bucket": "buckets.get",
+      "list_objects": "objects.list"
+    }
+  },
+  "google-forms": {
+    "discovery": "forms.v1",
+    "scope": "forms.body.readonly",
+    "methods": {
+      "get_form": "forms.get"
+    }
+  },
+  "google-meet": {
+    "discovery": "meet.v2",
+    "scope": "meetings.space.readonly",
+    "methods": {
+      "list_conference_records": "conferenceRecords.list"
+    }
+  },
+  "google-search-console": {
+    "discovery": "searchconsole.v1",
+    "scope": "webmasters.readonly",
+    "methods": {
+      "list_sites": "sites.list",
+      "get_site": "sites.get",
+      "list_sitemaps": "sitemaps.list"
+    }
+  },
+  "youtube": {
+    "discovery": "youtube.v3",
+    "scope": "youtube.readonly",
+    "methods": {
+      "list_channels": "channels.list",
+      "list_playlists": "playlists.list",
+      "list_playlist_items": "playlistItems.list",
+      "list_subscriptions": "subscriptions.list"
+    },
+    "usage": {
+      "list_playlist_items": "Supply exactly one selector, playlistId or id."
+    }
+  }
+}

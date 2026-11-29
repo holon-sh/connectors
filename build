@@ -19,3 +19,10 @@ ruby microsoft/build.rb ".cache/microsoft-graph-$graph.yaml" "$out"
 python3 intercom/build.py ".cache/intercom-$intercom.yaml" "$out/intercom.yaml"
 cp linkedin/linkedin.yaml "$out/linkedin.yaml"
 cp quickbooks/quickbooks.yaml "$out/quickbooks.yaml"
+
+discovery=a70b38f416cdfeddf7d07384783ac29bb38af88e
+mkdir -p ".cache/google-$discovery"
+for api in $(python3 -c 'import json; print(" ".join(a["discovery"] for a in json.load(open("google/apps.json")).values()))'); do
+  fetch "googleapis/discovery-artifact-manager/$discovery/discoveries/$api.json" "google-$discovery/$api.json"
+done
+python3 google/build.py ".cache/google-$discovery" "$out"
