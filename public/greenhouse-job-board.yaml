@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Greenhouse Job Board
+  version: v1
+  description: Read jobs published on a Greenhouse board.
+externalDocs:
+  url: https://docs.greenhouse.io/job-board.html
+servers:
+  - url: https://boards-api.greenhouse.io/v1
+paths:
+  /boards/{board_token}/jobs:
+    get:
+      operationId: list_jobs
+      summary: List published jobs on a board. Set content to include job descriptions.
+      parameters:
+        - name: board_token
+          in: path
+          required: true
+          schema: {type: string}
+        - name: content
+          in: query
+          schema: {type: boolean}
+      responses:
+        "200":
+          description: Published jobs and their count.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  jobs:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: integer}
+                        title: {type: string}
+                        absolute_url: {type: string}
+                  meta:
+                    type: object
+                    properties:
+                      total: {type: integer}

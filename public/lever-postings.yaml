@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Lever public job postings
+  version: v0
+  description: Read published job opportunities on Lever's global instance.
+externalDocs:
+  url: https://github.com/lever/postings-api
+servers:
+  - url: https://api.lever.co/v0
+paths:
+  /postings/{site}:
+    get:
+      operationId: list_postings
+      summary: List public jobs on a Lever career site.
+      parameters:
+        - name: site
+          in: path
+          required: true
+          schema: {type: string}
+        - name: skip
+          in: query
+          schema: {type: integer, minimum: 0}
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1}
+        - name: team
+          in: query
+          schema: {type: string}
+      responses:
+        "200":
+          description: Published postings.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: {type: string}
+                    text: {type: string}
+                    hostedUrl: {type: string}
+                    applyUrl: {type: string}
