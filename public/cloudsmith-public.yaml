@@ -1,0 +1,52 @@
+openapi: 3.0.3
+info:
+  title: Cloudsmith public packages
+  version: "1"
+  description: Search and read package metadata from public Cloudsmith repositories.
+externalDocs:
+  url: https://docs.cloudsmith.com/api/packages/list
+servers:
+  - url: https://api.cloudsmith.io/v1
+paths:
+  /packages/{owner}/{repo}/:
+    get:
+      operationId: list_packages
+      summary: Search packages in a public repository.
+      parameters:
+        - $ref: "#/components/parameters/owner"
+        - $ref: "#/components/parameters/repo"
+        - {name: query, in: query, schema: {type: string}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1}}
+        - {name: page_size, in: query, schema: {type: integer, minimum: 1}}
+      responses:
+        "200":
+          description: Page of packages.
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/package"}}
+  /packages/{owner}/{repo}/{identifier}/:
+    get:
+      operationId: get_package
+      summary: Read a package by its permanent slug.
+      parameters:
+        - $ref: "#/components/parameters/owner"
+        - $ref: "#/components/parameters/repo"
+        - {name: identifier, in: path, required: true, schema: {type: string}}
+      responses:
+        "200":
+          description: Package metadata.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/package"}
+components:
+  parameters:
+    owner: {name: owner, in: path, required: true, schema: {type: string}}
+    repo: {name: repo, in: path, required: true, schema: {type: string}}
+  schemas:
+    package:
+      type: object
+      properties:
+        name: {type: string}
+        version: {type: string}
+        slug_perm: {type: string}
+        format: {type: string}

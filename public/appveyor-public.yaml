@@ -1,0 +1,64 @@
+openapi: 3.0.3
+info:
+  title: AppVeyor public builds
+  version: "1"
+  description: Read builds of public AppVeyor projects.
+externalDocs:
+  url: https://www.appveyor.com/docs/api/projects-builds/
+servers:
+  - url: https://ci.appveyor.com/api
+paths:
+  /projects/{account}/{project}:
+    get:
+      operationId: get_latest_build
+      summary: Read the project and its latest build.
+      parameters:
+        - $ref: "#/components/parameters/account"
+        - $ref: "#/components/parameters/project"
+      responses:
+        "200":
+          description: Project with the latest build.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  project: {$ref: "#/components/schemas/project"}
+                  build: {$ref: "#/components/schemas/build"}
+  /projects/{account}/{project}/history:
+    get:
+      operationId: list_builds
+      summary: List builds for a public project, newest first.
+      parameters:
+        - $ref: "#/components/parameters/account"
+        - $ref: "#/components/parameters/project"
+        - {name: recordsNumber, in: query, required: true, schema: {type: integer, minimum: 1}}
+        - {name: startBuildId, in: query, schema: {type: integer}}
+      responses:
+        "200":
+          description: Project and build history.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  project: {$ref: "#/components/schemas/project"}
+                  builds: {type: array, items: {$ref: "#/components/schemas/build"}}
+components:
+  parameters:
+    account: {name: account, in: path, required: true, schema: {type: string}}
+    project: {name: project, in: path, required: true, schema: {type: string}}
+  schemas:
+    project:
+      type: object
+      properties:
+        projectId: {type: integer}
+        name: {type: string}
+        slug: {type: string}
+    build:
+      type: object
+      properties:
+        buildId: {type: integer}
+        version: {type: string}
+        status: {type: string}
+        branch: {type: string}

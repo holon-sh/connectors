@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: Cal.com public event types
+  version: "2"
+  description: Read event types on a public Cal.com scheduling page.
+externalDocs:
+  url: https://cal.com/docs/api-reference/v2/event-types/list-event-types
+servers:
+  - url: https://api.cal.com/v2
+paths:
+  /event-types:
+    get:
+      operationId: list_event_types
+      summary: List public event types for a Cal.com username.
+      parameters:
+        - {name: username, in: query, required: true, schema: {type: string}}
+        - name: cal-api-version
+          in: header
+          required: true
+          schema: {type: string, enum: ["2024-06-14"], default: "2024-06-14"}
+      responses:
+        "200":
+          description: Public event types.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: {type: string}
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: integer}
+                        slug: {type: string}
+                        title: {type: string}
+                        lengthInMinutes: {type: integer}
