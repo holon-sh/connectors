@@ -1,0 +1,235 @@
+# Written from Intuit's QuickBooks Online Accounting API reference:
+# https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/account
+# The server is Intuit's sandbox, the only host development keys reach.
+---
+openapi: 3.0.4
+info:
+  title: QuickBooks Online
+  version: v3
+  description: Read and record a QuickBooks Online company's customers, vendors, invoices, bills, payments and
+    accounts, and run its financial reports.
+servers:
+- url: https://sandbox-quickbooks.api.intuit.com
+security:
+- intuit:
+  - com.intuit.quickbooks.accounting
+paths:
+  "/v3/company/{realmId}/companyinfo/{realmId}":
+    get:
+      summary: Get the company's name, address, fiscal year and settings.
+      description: Get the company's name, address, fiscal year and settings.
+      operationId: get_company_info
+      parameters:
+      - "$ref": "#/components/parameters/realmId"
+      - "$ref": "#/components/parameters/minorversion"
+      responses:
+        "200":
+          "$ref": "#/components/responses/entity"
+  "/v3/company/{realmId}/query":
+    get:
+      summary: Find records with a QuickBooks query, such as select * from Invoice where Balance > '0' maxresults 50.
+      description: Find records with a QuickBooks query, a SQL-like select over one entity such as Customer, Vendor,
+        Invoice, Bill, Payment, Item, Account, Estimate, Purchase or JournalEntry. Supports where, orderby,
+        startposition and maxresults (at most 1000).
+      operationId: query
+      parameters:
+      - "$ref": "#/components/parameters/realmId"
+      - "$ref": "#/components/parameters/minorversion"
+      - name: query
+        in: query
+        required: true
+        description: The query, such as select Id, DisplayName from Customer where Active = true.
+        schema:
+          type: string
+      responses:
+        "200":
+          "$ref": "#/components/responses/entity"
+  "/v3/company/{realmId}/{entity}/{id}":
+    get:
+      summary: Get one record by its Id.
+      description: Get one record by its Id. The answer includes the SyncToken an update needs.
+      operationId: get_record
+      parameters:
+      - "$ref": "#/components/parameters/realmId"
+      - "$ref": "#/components/parameters/entity"
+      - "$ref": "#/components/parameters/minorversion"
+      - name: id
+        in: path
+        required: true
+        description: The record's Id.
+        schema:
+          type: string
+      responses:
+        "200":
+          "$ref": "#/components/responses/entity"
+  "/v3/company/{realmId}/{entity}":
+    post:
+      summary: Create a record, update one (with Id and SyncToken), or delete or void one.
+      description: Create a record when the body has no Id. Update one when it has Id and SyncToken; add "sparse":true
+        to change only the fields sent. With operation delete or void, the body needs only Id and SyncToken.
+      operationId: save_record
+      parameters:
+      - "$ref": "#/components/parameters/realmId"
+      - "$ref": "#/components/parameters/entity"
+      - "$ref": "#/components/parameters/minorversion"
+      - name: operation
+        in: query
+        description: delete or void, to remove or void the record named in the body.
+        schema:
+          type: string
+          enum:
+          - delete
+          - void
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: The record's fields as the API reference names them, such as {"DisplayName":"Acme"} for
+                a customer or {"CustomerRef":{"value":"1"},"Line":[...]} for an invoice.
+      responses:
+        "200":
+          "$ref": "#/components/responses/entity"
+  "/v3/company/{realmId}/invoice/{id}/send":
+    post:
+      summary: Email an invoice to its customer, or to another address.
+      description: Email an invoice to its customer's billing address, or to sendTo when given.
+      operationId: send_invoice
+      parameters:
+      - "$ref": "#/components/parameters/realmId"
+      - "$ref": "#/components/parameters/minorversion"
+      - name: id
+        in: path
+        required: true
+        description: The invoice's Id.
+        schema:
+          type: string
+      - name: sendTo
+        in: query
+        description: An email address to send it to instead.
+        schema:
+          type: string
+      responses:
+        "200":
+          "$ref": "#/components/responses/entity"
+  "/v3/company/{realmId}/reports/{report}":
+    get:
+      summary: Run a financial report such as ProfitAndLoss, BalanceSheet or AgedReceivables.
+      description: Run a financial report over a date range.
+      operationId: run_report
+      parameters:
+      - "$ref": "#/components/parameters/realmId"
+      - "$ref": "#/components/parameters/minorversion"
+      - name: report
+        in: path
+        required: true
+        description: The report.
+        schema:
+          type: string
+          enum:
+          - ProfitAndLoss
+          - ProfitAndLossDetail
+          - BalanceSheet
+          - CashFlow
+          - TrialBalance
+          - GeneralLedger
+          - AgedReceivables
+          - AgedReceivableDetail
+          - AgedPayables
+          - AgedPayableDetail
+          - CustomerBalance
+          - VendorBalance
+          - CustomerIncome
+          - VendorExpenses
+          - ItemSales
+          - TransactionList
+      - name: start_date
+        in: query
+        description: The first day, as YYYY-MM-DD.
+        schema:
+          type: string
+      - name: end_date
+        in: query
+        description: The last day, as YYYY-MM-DD.
+        schema:
+          type: string
+      - name: date_macro
+        in: query
+        description: A named range instead of dates, such as This Month, Last Quarter or This Fiscal Year-to-date.
+        schema:
+          type: string
+      - name: accounting_method
+        in: query
+        schema:
+          type: string
+          enum:
+          - Accrual
+          - Cash
+      - name: summarize_column_by
+        in: query
+        description: Split columns by period or dimension, such as Month, Quarter, Year, Customers or Classes.
+        schema:
+          type: string
+      responses:
+        "200":
+          "$ref": "#/components/responses/entity"
+components:
+  parameters:
+    realmId:
+      name: realmId
+      in: path
+      required: true
+      description: The QuickBooks company id, shown in QuickBooks under Settings, Account and settings, Billing and
+        subscription.
+      schema:
+        type: string
+    entity:
+      name: entity
+      in: path
+      required: true
+      description: The kind of record.
+      schema:
+        type: string
+        enum:
+        - account
+        - bill
+        - billpayment
+        - class
+        - creditmemo
+        - customer
+        - department
+        - deposit
+        - employee
+        - estimate
+        - invoice
+        - item
+        - journalentry
+        - payment
+        - paymentmethod
+        - purchase
+        - purchaseorder
+        - refundreceipt
+        - salesreceipt
+        - taxcode
+        - term
+        - transfer
+        - vendor
+        - vendorcredit
+    minorversion:
+      name: minorversion
+      in: query
+      description: The API minor version; 75 is current.
+      schema:
+        type: string
+  responses:
+    entity:
+      description: The answer, with the record or records under their entity's name.
+      content:
+        application/json:
+          schema:
+            type: object
+  securitySchemes:
+    intuit:
+      type: openIdConnect
+      openIdConnectUrl: https://oauth.platform.intuit.com/op/v1/.well-known/openid-configuration
