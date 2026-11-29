@@ -40,6 +40,18 @@
       "list_sitemaps": "sitemaps.list"
     }
   },
+  "google-workspace-admin": {
+    "discovery": "admin.directory_v1",
+    "scope": "admin.directory.domain.readonly",
+    "methods": {
+      "list_domains": "domains.list",
+      "get_domain": "domains.get"
+    },
+    "usage": {
+      "list_domains": "Use my_customer for the signed-in administrator’s organization.",
+      "get_domain": "Use my_customer for the signed-in administrator’s organization."
+    }
+  },
   "youtube": {
     "discovery": "youtube.v3",
     "scope": "youtube.readonly",
