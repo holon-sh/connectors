@@ -1,0 +1,49 @@
+openapi: 3.0.3
+info:
+  title: Jira public projects and issues
+  version: '1'
+externalDocs:
+  url: https://developer.atlassian.com/server/jira/platform/rest-apis/
+servers:
+  - url: https://{host}/rest/api/2
+    variables:
+      host:
+        default: jira.atlassian.com
+        description: Hostname of a self-managed Jira instance at the domain root.
+paths:
+  /project/{project}:
+    get:
+      operationId: get_project
+      summary: Get a publicly visible Jira project by key or ID.
+      parameters:
+        - {name: project, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: Project metadata.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: {type: string}
+                  key: {type: string}
+                  name: {type: string}
+                  projectTypeKey: {type: string}
+  /issue/{issue}:
+    get:
+      operationId: get_issue
+      summary: Read a publicly visible Jira issue and selected fields.
+      parameters:
+        - {name: issue, in: path, required: true, schema: {type: string}}
+        - {name: fields, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Issue metadata and selected fields.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: {type: string}
+                  key: {type: string}
+                  fields: {type: object}
