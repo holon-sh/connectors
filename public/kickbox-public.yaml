@@ -1,0 +1,29 @@
+openapi: 3.0.3
+info:
+  title: Kickbox disposable domains
+  version: "1"
+  description: Check whether a domain is a known disposable email provider.
+externalDocs:
+  url: https://open.kickbox.com/
+servers:
+  - url: https://open.kickbox.com
+paths:
+  /v1/disposable/{domain}:
+    get:
+      operationId: check_disposable_domain
+      summary: Look up a domain in the Kickbox disposable email domain database.
+      parameters:
+        - name: domain
+          in: path
+          required: true
+          schema: {type: string, format: hostname}
+      responses:
+        "200":
+          description: Whether the domain is disposable.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [disposable]
+                properties:
+                  disposable: {type: boolean}
