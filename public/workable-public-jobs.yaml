@@ -1,0 +1,54 @@
+openapi: 3.0.3
+info:
+  title: Workable published jobs
+  version: '1'
+externalDocs:
+  url: https://help.workable.com/hc/en-us/articles/115012771647-Using-the-Workable-API-to-create-a-careers-page
+servers:
+  - url: https://apply.workable.com/api/v1/widget/accounts
+paths:
+  /{company}:
+    get:
+      operationId: list_jobs
+      summary: List jobs published on the company careers page.
+      parameters:
+        - {name: company, in: path, required: true, schema: {type: string}}
+        - {name: details, in: query, schema: {type: boolean}}
+      responses:
+        '200':
+          description: Public company profile and published jobs.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name: {type: string}
+                  jobs:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        title: {type: string}
+                        shortcode: {type: string}
+                        url: {type: string}
+                        application_url: {type: string}
+  /{company}/locations:
+    get:
+      operationId: list_locations
+      summary: List locations with published jobs.
+      parameters:
+        - {name: company, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: Job locations and counts.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name: {type: string}
+                    code: {type: string}
+                    count: {type: integer}
+                    url: {type: string}

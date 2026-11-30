@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: Gerrit public code reviews
+  version: '1'
+externalDocs:
+  url: https://gerrit-review.googlesource.com/Documentation/rest-api.html
+servers:
+  - url: https://{host}
+    variables:
+      host:
+        default: gerrit-review.googlesource.com
+        description: Hostname of the Gerrit installation.
+paths:
+  /changes/:
+    get:
+      operationId: search_changes
+      summary: Search public changes. The response text includes Gerrit’s standard JSON prefix.
+      parameters:
+        - {name: q, in: query, schema: {type: string}}
+        - {name: n, in: query, schema: {type: integer, minimum: 1}}
+        - {name: S, in: query, schema: {type: integer, minimum: 0}}
+      responses:
+        '200':
+          description: Matching Gerrit changes with the anti-XSSI prefix.
+  /projects/{project}:
+    get:
+      operationId: get_project
+      summary: Read a public project. The response text includes Gerrit’s standard JSON prefix.
+      parameters:
+        - {name: project, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: Gerrit project metadata with the anti-XSSI prefix.
