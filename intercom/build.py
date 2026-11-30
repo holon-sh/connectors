@@ -71,13 +71,13 @@ for name in ("conversation", "conversation_list_item"):
     edit(name, lambda t: prop(t, "priority", add_enum("none", "not_priority")))
 stats = ["time_to_assignment", "time_to_admin_reply", "time_to_first_close", "time_to_last_close", "median_time_to_reply",
          "first_assignment_at", "first_admin_reply_at", "first_close_at", "last_assignment_at",
-         "last_assignment_admin_reply_at", "last_admin_reply_at", "last_close_at", "last_closed_by_id", "handling_time"]
+         "first_contact_reply_at", "last_contact_reply_at", "last_assignment_admin_reply_at", "last_admin_reply_at", "last_close_at", "last_closed_by_id", "handling_time"]
 def fix_stats(t):
     for k in stats:
         t = prop(t, k, nullable)
     return t
 edit("conversation_statistics", fix_stats)
-edit("conversation_source", lambda t: prop(prop(t, "type", add_enum("messenger", "instagram")), "subject", nullable))
+edit("conversation_source", lambda t: prop(prop(t, "type", lambda p: p.replace("          enum:", "          x-extensible-enum:")), "subject", nullable))
 def nullable_ref(p):
     m = re.search(r'^          "?\$ref"?: (\S+)\n', p, re.M)
     assert m and "          nullable: true\n" in p
