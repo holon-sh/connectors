@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Apify Store
+  version: "2"
+externalDocs:
+  url: https://docs.apify.com/api/v2/store-get
+servers:
+  - url: https://api.apify.com/v2
+paths:
+  /store:
+    get:
+      operationId: list_store_actors
+      summary: Search public Actors by keyword and page through the Apify Store.
+      parameters:
+        - {name: search, in: query, schema: {type: string}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1}}
+        - {name: offset, in: query, schema: {type: integer, minimum: 0}}
+      responses:
+        "200":
+          description: A page of public Actors.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [items]
+                    properties:
+                      total: {type: integer}
+                      offset: {type: integer}
+                      count: {type: integer}
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id: {type: string}
+                            username: {type: string}
+                            name: {type: string}
+                            title: {type: string}

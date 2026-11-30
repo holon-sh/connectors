@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: GitLab.com public projects
+  version: "4"
+externalDocs:
+  url: https://docs.gitlab.com/api/
+servers:
+  - url: https://gitlab.com/api/v4
+paths:
+  /projects/{id}:
+    get:
+      operationId: get_project
+      summary: Read a public GitLab project's metadata.
+      parameters:
+        - $ref: "#/components/parameters/project"
+      responses:
+        "200":
+          description: Public project.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, path_with_namespace]
+                properties:
+                  id: {type: integer}
+                  path_with_namespace: {type: string}
+                  web_url: {type: string}
+  /projects/{id}/releases:
+    get:
+      operationId: list_releases
+      summary: List releases for a public GitLab project, newest release date first.
+      parameters:
+        - $ref: "#/components/parameters/project"
+        - {name: page, in: query, schema: {type: integer, minimum: 1}}
+        - {name: per_page, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+      responses:
+        "200":
+          description: Page of releases.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [tag_name, released_at]
+                  properties:
+                    tag_name: {type: string}
+                    released_at: {type: string, format: date-time}
+                    assets: {type: object}
+components:
+  parameters:
+    project:
+      name: id
+      in: path
+      required: true
+      description: Numeric project ID or namespace and project path, such as gitlab-org/cli.
+      schema: {type: string, minLength: 1}
