@@ -1,0 +1,46 @@
+openapi: 3.0.3
+info:
+  title: Apple App Store charts
+  version: "1"
+externalDocs:
+  url: https://rss.marketingtools.apple.com/
+servers:
+  - url: https://rss.marketingtools.apple.com/api/v2
+paths:
+  /{storefront}/apps/{chart}/{limit}/apps.json:
+    get:
+      operationId: get_app_chart
+      summary: List the top free or paid apps in an App Store storefront, in rank order.
+      parameters:
+        - name: storefront
+          in: path
+          required: true
+          description: Two-letter storefront code in lowercase, such as us or gb.
+          schema: {type: string, pattern: '^[a-z]{2}$'}
+        - {name: chart, in: path, required: true, schema: {type: string, enum: [top-free, top-paid]}}
+        - {name: limit, in: path, required: true, schema: {type: integer, enum: [10, 25, 50]}}
+      responses:
+        "200":
+          description: App chart for the selected storefront.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [feed]
+                properties:
+                  feed:
+                    type: object
+                    required: [results]
+                    properties:
+                      country: {type: string}
+                      title: {type: string}
+                      updated: {type: string}
+                      results:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id: {type: string}
+                            name: {type: string}
+                            artistName: {type: string}
+                            url: {type: string, format: uri}

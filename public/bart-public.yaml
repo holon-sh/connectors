@@ -1,0 +1,110 @@
+openapi: 3.0.3
+info:
+  title: BART stations and departures
+  version: "1"
+  description: Station information and departure estimates from BART's legacy JSON API using its published public key.
+externalDocs:
+  url: https://www.bart.gov/schedules/developers/api
+servers:
+  - url: https://api.bart.gov/api
+paths:
+  /stn.aspx:
+    get:
+      operationId: get_station
+      summary: Read a BART station's location and street address.
+      externalDocs:
+        url: https://api.bart.gov/docs/stn/stninfo.aspx
+      parameters:
+        - {name: cmd, in: query, required: true, schema: {type: string, enum: [stninfo]}}
+        - {$ref: "#/components/parameters/orig"}
+        - {$ref: "#/components/parameters/key"}
+        - {$ref: "#/components/parameters/json"}
+      responses:
+        "200":
+          description: Station record for the requested abbreviation.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  root:
+                    type: object
+                    properties:
+                      stations:
+                        type: object
+                        properties:
+                          station:
+                            type: object
+                            properties:
+                              abbr: {type: string}
+                              name: {type: string}
+                              address: {type: string}
+                              city: {type: string}
+                              gtfs_latitude: {type: string}
+                              gtfs_longitude: {type: string}
+  /etd.aspx:
+    get:
+      operationId: get_departures
+      summary: Read estimated BART departures by destination and platform.
+      externalDocs:
+        url: https://api.bart.gov/docs/etd/etd.aspx
+      parameters:
+        - {name: cmd, in: query, required: true, schema: {type: string, enum: [etd]}}
+        - {$ref: "#/components/parameters/orig"}
+        - {$ref: "#/components/parameters/key"}
+        - {$ref: "#/components/parameters/json"}
+      responses:
+        "200":
+          description: Station departure estimates at the reported local time.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  root:
+                    type: object
+                    properties:
+                      date: {type: string}
+                      time: {type: string}
+                      message:
+                        oneOf:
+                          - {type: string}
+                          - type: object
+                            properties:
+                              warning: {type: string}
+                      station:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            abbr: {type: string}
+                            name: {type: string}
+                            etd:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  destination: {type: string}
+                                  estimate:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        minutes: {type: string}
+                                        platform: {type: string}
+                                        direction: {type: string}
+components:
+  parameters:
+    orig:
+      name: orig
+      in: query
+      required: true
+      description: BART station abbreviation, such as EMBR.
+      schema: {type: string, minLength: 1}
+    key:
+      name: key
+      in: query
+      required: true
+      description: The shared public access key published by BART.
+      schema: {type: string, enum: [MW9S-E7SL-26DU-VV8V]}
+    json: {name: json, in: query, required: true, schema: {type: string, enum: ["y"]}}
