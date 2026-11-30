@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: TikTok public embeds
+  version: "1"
+  description: Read embed metadata for a public TikTok video.
+externalDocs:
+  url: https://developers.tiktok.com/docs/en/embed-videos
+servers:
+  - url: https://www.tiktok.com
+paths:
+  /oembed:
+    get:
+      operationId: get_embed
+      summary: Look up a public TikTok video by URL.
+      parameters:
+        - name: url
+          in: query
+          required: true
+          schema: {type: string, format: uri}
+      responses:
+        "200":
+          description: Embed metadata.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  type: {type: string}
+                  version: {type: string}
+                  provider_name: {type: string}
+                  html: {type: string}
+                  width: {type: string}
+                  height: {type: string}
+                  embed_product_id: {type: string}
