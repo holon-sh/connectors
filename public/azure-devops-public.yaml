@@ -1,0 +1,66 @@
+openapi: 3.0.3
+info:
+  title: Azure DevOps public projects
+  version: "1"
+externalDocs:
+  url: https://learn.microsoft.com/en-us/rest/api/azure/devops/?view=azure-devops-rest-7.1
+servers:
+  - url: https://dev.azure.com
+paths:
+  /{organization}/_apis/projects/{project}:
+    get:
+      operationId: get_public_project
+      summary: Get a public Azure DevOps project by name or ID.
+      parameters:
+        - $ref: '#/components/parameters/Organization'
+        - $ref: '#/components/parameters/Project'
+        - $ref: '#/components/parameters/ApiVersion'
+      responses:
+        "200":
+          description: Public project metadata.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+  /{organization}/{project}/_apis/git/repositories:
+    get:
+      operationId: list_public_repositories
+      summary: List Git repositories in a public Azure DevOps project.
+      parameters:
+        - $ref: '#/components/parameters/Organization'
+        - $ref: '#/components/parameters/Project'
+        - $ref: '#/components/parameters/ApiVersion'
+      responses:
+        "200":
+          description: Repositories in the project.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [value]
+                properties:
+                  count: {type: integer}
+                  value:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        name: {type: string}
+                        defaultBranch: {type: string}
+                        remoteUrl: {type: string}
+                        project: {$ref: '#/components/schemas/Project'}
+components:
+  parameters:
+    Organization: {name: organization, in: path, required: true, schema: {type: string, minLength: 1}}
+    Project: {name: project, in: path, required: true, schema: {type: string, minLength: 1}}
+    ApiVersion: {name: api-version, in: query, required: true, schema: {type: string, enum: ["7.1"], default: "7.1"}}
+  schemas:
+    Project:
+      type: object
+      properties:
+        id: {type: string}
+        name: {type: string}
+        state: {type: string}
+        visibility: {type: string}
+        url: {type: string}

@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: Fish Audio public models
+  version: "1"
+externalDocs:
+  url: https://docs.fish.audio/api-reference/endpoint/model/list-models
+servers:
+  - url: https://api.fish.audio
+paths:
+  /model:
+    get:
+      operationId: list_public_models
+      summary: Browse and search public voice model metadata.
+      parameters:
+        - {name: page_size, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: page_number, in: query, schema: {type: integer, minimum: 1}}
+        - {name: title, in: query, schema: {type: string}}
+        - {name: language, in: query, schema: {type: string}}
+        - {name: licensed, in: query, schema: {type: boolean}}
+      responses:
+        "200":
+          description: Page of public voice models.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  total: {type: integer}
+                  has_more: {type: boolean, nullable: true}
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        _id: {type: string}
+                        title: {type: string}
+                        type: {type: string}
+                        languages: {type: array, items: {type: string}}
+                        visibility: {type: string}
