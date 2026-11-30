@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: Printful public catalog
+  version: "1"
+externalDocs:
+  url: https://developers.printful.com/docs/#tag/Catalog-API/operation/getVariantById
+servers:
+  - url: https://api.printful.com
+paths:
+  /products/variant/{id}:
+    get:
+      operationId: get_variant
+      summary: Read a Printful catalog variant and its parent product.
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+      responses:
+        "200":
+          description: Catalog variant, price, and parent product.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [result]
+                properties:
+                  result:
+                    type: object
+                    required: [variant, product]
+                    properties:
+                      variant:
+                        type: object
+                        properties:
+                          id: {type: integer}
+                          product_id: {type: integer}
+                          name: {type: string}
+                          price: {type: string}
+                      product:
+                        type: object
+                        properties:
+                          id: {type: integer}
+                          title: {type: string}
+                          currency: {type: string}

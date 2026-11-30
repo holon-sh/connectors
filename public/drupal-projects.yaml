@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: Drupal.org public projects
+  version: "1"
+externalDocs:
+  url: https://www.drupal.org/drupalorg/docs/apis/rest-and-other-apis
+servers:
+  - url: https://www.drupal.org/api-d7
+paths:
+  /node.json:
+    get:
+      operationId: find_project
+      summary: Find a Drupal.org project by its machine name.
+      parameters:
+        - {name: field_project_machine_name, in: query, required: true, schema: {type: string, minLength: 1}}
+      responses:
+        "200":
+          description: Drupal.org projects matching the machine name.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [list]
+                properties:
+                  list:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        nid: {type: string}
+                        title: {type: string}
+                        type: {type: string}
+                        field_project_machine_name: {type: string}
+                        url: {type: string, format: uri}

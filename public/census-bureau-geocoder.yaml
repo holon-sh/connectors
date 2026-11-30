@@ -1,0 +1,49 @@
+openapi: 3.0.3
+info:
+  title: Census Bureau geocoder
+  version: "1"
+externalDocs:
+  url: https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html
+servers:
+  - url: https://geocoding.geo.census.gov/geocoder
+paths:
+  /locations/onelineaddress:
+    get:
+      operationId: geocode_address
+      summary: Find address matches and coordinates for a US street address.
+      parameters:
+        - name: address
+          in: query
+          required: true
+          description: Street address on one line, including city and state or ZIP code.
+          schema: {type: string, minLength: 1}
+        - name: benchmark
+          in: query
+          required: true
+          description: Census locator benchmark ID or name, such as Public_AR_Current.
+          schema: {type: string, minLength: 1}
+        - {name: format, in: query, required: true, schema: {type: string, enum: [json]}}
+      responses:
+        "200":
+          description: Matching addresses with longitude (x) and latitude (y).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [result]
+                properties:
+                  result:
+                    type: object
+                    required: [addressMatches]
+                    properties:
+                      addressMatches:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            matchedAddress: {type: string}
+                            coordinates:
+                              type: object
+                              properties:
+                                x: {type: number}
+                                y: {type: number}
