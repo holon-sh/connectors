@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: Azure public blob containers
+  version: '1'
+externalDocs:
+  url: https://learn.microsoft.com/en-us/rest/api/storageservices/list-blobs
+servers:
+  - url: https://{account}.blob.core.windows.net
+    variables:
+      account:
+        default: azureopendatastorage
+        description: Azure storage account that owns the container.
+paths:
+  /{container}:
+    get:
+      operationId: list_blobs
+      summary: List blobs in a container that permits public listing.
+      parameters:
+        - {name: container, in: path, required: true, schema: {type: string}}
+        - {name: restype, in: query, required: true, schema: {type: string, enum: [container], default: container}}
+        - {name: comp, in: query, required: true, schema: {type: string, enum: [list], default: list}}
+        - {name: prefix, in: query, schema: {type: string}}
+        - {name: marker, in: query, schema: {type: string}}
+        - {name: maxresults, in: query, schema: {type: integer, minimum: 1, maximum: 5000}}
+      responses:
+        '200':
+          description: Blob names, properties and continuation marker in XML.
+          content:
+            application/xml:
+              schema: {type: string}

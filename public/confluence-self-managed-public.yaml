@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Confluence public spaces and pages
+  version: '1'
+externalDocs:
+  url: https://developer.atlassian.com/server/confluence/confluence-rest-api-examples/
+servers:
+  - url: https://{host}/{context}/rest/api
+    variables:
+      context:
+        default: confluence
+        description: Application context path on the Confluence host.
+      host:
+        default: cwiki.apache.org
+        description: Hostname of the Confluence installation.
+paths:
+  /space/{key}:
+    get:
+      operationId: get_space
+      summary: Read a publicly visible Confluence space by key.
+      parameters:
+        - {name: key, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: Space metadata.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: {type: integer}
+                  key: {type: string}
+                  name: {type: string}
+                  type: {type: string}
+  /content:
+    get:
+      operationId: list_pages
+      summary: List pages visible to the public in a Confluence space.
+      parameters:
+        - {name: spaceKey, in: query, schema: {type: string}}
+        - {name: type, in: query, schema: {type: string, enum: [page], default: page}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1}}
+        - {name: start, in: query, schema: {type: integer, minimum: 0}}
+      responses:
+        '200':
+          description: Page metadata.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        title: {type: string}
+                        type: {type: string}
+                        status: {type: string}
+                  size: {type: integer}

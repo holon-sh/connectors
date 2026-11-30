@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: Personio public job feed
+  version: '1'
+externalDocs:
+  url: https://developer.personio.de/docs/retrieving-open-job-positions
+servers:
+  - url: https://{company}.jobs.personio.de
+    variables:
+      company:
+        default: personio
+        description: Company subdomain of the Personio careers site.
+paths:
+  /xml:
+    get:
+      operationId: list_positions
+      summary: Read the public XML job feed from a Personio careers site.
+      parameters:
+        - {name: language, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Public job postings in XML.
+          content:
+            text/xml:
+              schema: {type: string}
