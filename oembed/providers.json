@@ -1,0 +1,65 @@
+{
+  "bookingmood": {
+    "name": "Bookingmood",
+    "endpoint": "https://www.bookingmood.com/api/oembed",
+    "resource": "a public Bookingmood widget",
+    "pattern": "^https://(www\\.)?bookingmood\\.com/embed/",
+    "docs": "https://github.com/iamcal/oembed/blob/master/providers/bookingmood.yml"
+  },
+  "curated": {
+    "name": "Curated",
+    "endpoint": "https://api.curated.co/oembed",
+    "resource": "a public Curated publication",
+    "pattern": "^https://[a-zA-Z0-9-]+\\.curated\\.co(/|$)",
+    "docs": "https://github.com/iamcal/oembed/blob/master/providers/curated.yml"
+  },
+  "getty-images": {
+    "name": "Getty Images",
+    "endpoint": "https://embed.gettyimages.com/oembed",
+    "resource": "a public Getty Images asset",
+    "pattern": "^https://gty\\.im/[0-9]+/?$",
+    "docs": "https://github.com/iamcal/oembed/blob/master/providers/getty_images.yml"
+  },
+  "giphy": {
+    "name": "GIPHY",
+    "endpoint": "https://giphy.com/services/oembed",
+    "resource": "a public GIPHY GIF or clip",
+    "pattern": "^https://(www\\.)?giphy\\.com/(gifs|clips)/",
+    "docs": "https://github.com/iamcal/oembed/blob/master/providers/GIPHY.yml"
+  },
+  "pinterest": {
+    "name": "Pinterest",
+    "endpoint": "https://www.pinterest.com/oembed.json",
+    "resource": "a public Pinterest pin, board or profile",
+    "pattern": "^https://(www\\.)?pinterest\\.com/",
+    "docs": "https://github.com/iamcal/oembed/blob/master/providers/pinterest.yml"
+  },
+  "reddit": {
+    "name": "Reddit",
+    "endpoint": "https://www.reddit.com/oembed",
+    "resource": "a public Reddit post or comment",
+    "pattern": "^https://(www\\.)?reddit\\.com/r/[^/]+/comments/",
+    "docs": "https://github.com/iamcal/oembed/blob/master/providers/reddit.yml"
+  },
+  "smugmug": {
+    "name": "SmugMug",
+    "endpoint": "https://api.smugmug.com/services/oembed/",
+    "resource": "a public SmugMug photo",
+    "pattern": "^https://([a-zA-Z0-9-]+\\.)+smugmug\\.com/",
+    "docs": "https://github.com/iamcal/oembed/blob/master/providers/smugmug.yml"
+  },
+  "spotlightr": {
+    "name": "Spotlightr",
+    "endpoint": "https://api.spotlightr.com/getOEmbed",
+    "resource": "a public Spotlightr video",
+    "pattern": "^https://([a-zA-Z0-9-]+\\.)+spotlightr\\.com/(watch|publish)/",
+    "docs": "https://github.com/iamcal/oembed/blob/master/providers/spotlightr.yml"
+  },
+  "tumblr": {
+    "name": "Tumblr",
+    "endpoint": "https://www.tumblr.com/oembed/1.0",
+    "resource": "a public Tumblr post",
+    "pattern": "^https://([a-zA-Z0-9-]+\\.)?tumblr\\.com/",
+    "docs": "https://github.com/iamcal/oembed/blob/master/providers/tumblr.yml"
+  }
+}
