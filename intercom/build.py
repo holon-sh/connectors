@@ -55,6 +55,12 @@ def add_enum(value, after):
         return p.replace("          - %s\n" % after, "          - %s\n          - %s\n" % (after, value), 1)
     return fn
 
+def page_size(p):
+    return p.replace("          type: integer\n",
+                     "          oneOf:\n          - type: integer\n          - type: string\n            pattern: '^[0-9]+$'\n", 1)
+
+edit("cursor_pages", lambda t: prop(t, "per_page", page_size))
+
 for name in ("conversation", "conversation_list_item"):
     edit(name, lambda t: prop(t, "priority", add_enum("none", "not_priority")))
 stats = ["time_to_assignment", "time_to_admin_reply", "time_to_first_close", "time_to_last_close", "median_time_to_reply",
