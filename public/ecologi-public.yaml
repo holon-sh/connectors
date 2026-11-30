@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: Ecologi public impact
+  version: "1"
+externalDocs:
+  url: https://docs.ecologi.com/
+servers:
+  - url: https://public.ecologi.com
+paths:
+  /users/{username}/impact:
+    get:
+      operationId: get_impact
+      summary: Read an Ecologi profile's funded and pending environmental impact.
+      parameters:
+        - {name: username, in: path, required: true, schema: {type: string, minLength: 1}}
+      responses:
+        "200":
+          description: Trees funded, tonnes of CO₂e avoided or removed, and square metres of habitat restored.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/impact"
+                  - type: object
+                    properties:
+                      pending: {$ref: "#/components/schemas/impact"}
+components:
+  schemas:
+    impact:
+      type: object
+      properties:
+        trees: {type: integer}
+        carbonOffset: {type: number}
+        carbonRemoval: {type: number}
+        habitatRestoration: {type: number}

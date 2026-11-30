@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: Terraform public provider registry
+  version: "1"
+externalDocs:
+  url: https://developer.hashicorp.com/terraform/internals/provider-registry-protocol#list-available-versions
+servers:
+  - url: https://registry.terraform.io/v1/providers
+paths:
+  /{namespace}/{type}/versions:
+    get:
+      operationId: list_provider_versions
+      summary: List a Terraform provider's releases, supported protocols, and target platforms.
+      parameters:
+        - {name: namespace, in: path, required: true, schema: {type: string, minLength: 1}}
+        - {name: type, in: path, required: true, schema: {type: string, minLength: 1}}
+      responses:
+        "200":
+          description: Published versions of the provider.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [versions]
+                properties:
+                  versions:
+                    type: array
+                    items:
+                      type: object
+                      required: [version]
+                      properties:
+                        version: {type: string}
+                        protocols: {type: array, items: {type: string}}
+                        platforms:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              os: {type: string}
+                              arch: {type: string}
