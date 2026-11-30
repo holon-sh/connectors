@@ -60,6 +60,7 @@ def page_size(p):
                      "          oneOf:\n          - type: integer\n          - type: string\n            pattern: '^[0-9]+$'\n", 1)
 
 edit("cursor_pages", lambda t: prop(t, "per_page", page_size))
+edit("contact", lambda t: prop(t, "email_domain", nullable))
 
 for name in ("conversation", "conversation_list_item"):
     edit(name, lambda t: prop(t, "priority", add_enum("none", "not_priority")))
