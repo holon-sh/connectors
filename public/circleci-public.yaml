@@ -1,0 +1,72 @@
+openapi: 3.0.3
+info:
+  title: CircleCI public pipelines
+  version: "2"
+  description: Browse pipelines and workflows for projects with public build data.
+externalDocs:
+  url: https://circleci.com/docs/api/v2/
+servers:
+  - url: https://circleci.com/api/v2
+paths:
+  /project/{project_slug}/pipeline:
+    get:
+      operationId: list_project_pipelines
+      summary: List a public project's pipelines, optionally filtered by branch.
+      parameters:
+        - name: project_slug
+          in: path
+          required: true
+          description: CircleCI project slug, for example gh/CircleCI-Public/circleci-cli.
+          schema: {type: string}
+        - {name: branch, in: query, schema: {type: string}}
+        - $ref: "#/components/parameters/pageToken"
+      responses:
+        "200":
+          description: A page of pipelines.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string, format: uuid}
+                        number: {type: integer}
+                        state: {type: string}
+                        project_slug: {type: string}
+                  next_page_token: {type: string, nullable: true}
+  /pipeline/{pipeline_id}/workflow:
+    get:
+      operationId: list_pipeline_workflows
+      summary: List workflows and their statuses for a public pipeline.
+      parameters:
+        - {name: pipeline_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - $ref: "#/components/parameters/pageToken"
+      responses:
+        "200":
+          description: A page of workflows.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string, format: uuid}
+                        name: {type: string}
+                        status: {type: string}
+                        pipeline_id: {type: string, format: uuid}
+                  next_page_token: {type: string, nullable: true}
+components:
+  parameters:
+    pageToken:
+      name: page-token
+      in: query
+      description: The next_page_token returned by the previous page.
+      schema: {type: string}
