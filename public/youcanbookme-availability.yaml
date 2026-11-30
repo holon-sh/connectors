@@ -1,0 +1,74 @@
+openapi: 3.0.3
+info:
+  title: YouCanBookMe public availability
+  version: '1'
+externalDocs:
+  url: https://ycbm.stoplight.io/
+servers:
+  - url: https://api.youcanbook.me/v1
+paths:
+  /intents:
+    post:
+      operationId: begin_availability_lookup
+      summary: Start an unconfirmed intent for a public booking page to look up its availability.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subdomain]
+              properties:
+                subdomain: {type: string, minLength: 1}
+      responses:
+        '201':
+          description: Intent for the availability lookup.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: {type: string}
+                  intentStatus: {type: string}
+  /intents/{intentId}/availabilitykey:
+    get:
+      operationId: get_availability_key
+      summary: Get the availability key for an intent.
+      parameters:
+        - name: intentId
+          in: path
+          required: true
+          schema: {type: string, minLength: 1}
+      responses:
+        '200':
+          description: Key for reading available slots.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  key: {type: string}
+  /availabilities/{availabilityKey}:
+    get:
+      operationId: list_available_slots
+      summary: List available start times and free units for the availability key.
+      parameters:
+        - name: availabilityKey
+          in: path
+          required: true
+          schema: {type: string, minLength: 1}
+      responses:
+        '200':
+          description: Available slots with start times in Unix milliseconds.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  slots:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        startsAt: {type: string}
+                        freeUnits: {type: integer}
