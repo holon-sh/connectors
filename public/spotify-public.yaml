@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: Spotify public embeds
+  version: "1"
+  description: Look up the title, thumbnail and embed code for a public Spotify URL.
+externalDocs:
+  url: https://developer.spotify.com/documentation/embeds/reference/oembed
+servers:
+  - url: https://open.spotify.com
+paths:
+  /oembed:
+    get:
+      operationId: get_embed
+      summary: Read embed metadata for a Spotify track, album, artist, show or episode.
+      parameters:
+        - name: url
+          in: query
+          required: true
+          schema: {type: string, format: uri}
+      responses:
+        "200":
+          description: Embed metadata.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  type: {type: string}
+                  version: {type: string}
+                  provider_name: {type: string}
+                  title: {type: string}
+                  html: {type: string}
+                  width: {type: integer}
+                  height: {type: integer}
+                  thumbnail_url: {type: string, format: uri}
