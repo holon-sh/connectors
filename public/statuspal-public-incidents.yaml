@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: StatusPal public incidents
+  version: '1'
+externalDocs:
+  url: https://docs.statuspal.io/platform/incidents-and-maintenance/exporting-your-incidents
+servers:
+  - url: https://statuspal.io/api/v2
+paths:
+  /status_pages/{subdomain}/incidents:
+    get:
+      operationId: list_incidents
+      summary: List incidents published on a StatusPal status page.
+      parameters:
+        - {name: subdomain, in: path, required: true, schema: {type: string, minLength: 1}}
+      responses:
+        '200':
+          description: Published incidents.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  incidents:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: integer}
+                        title: {type: string}
+                        type: {type: string}
+                        url: {type: string}
+                        updated_at: {type: string}

@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: Ideal Postcodes address lookup
+  version: '1'
+externalDocs:
+  url: https://docs.ideal-postcodes.co.uk/
+servers:
+  - url: https://api.ideal-postcodes.co.uk/v1
+security:
+  - ApiKey: []
+paths:
+  /postcodes/{postcode}:
+    get:
+      operationId: lookup_postcode
+      summary: Find delivery addresses for a UK postcode.
+      parameters:
+        - {name: postcode, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: Postal addresses and match code.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: {type: integer}
+                  result:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        postcode: {type: string}
+                        post_town: {type: string}
+                        line_1: {type: string}
+                        udprn: {type: integer}
+components:
+  securitySchemes:
+    ApiKey: {type: apiKey, in: query, name: api_key}

@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: WooCommerce public store products
+  version: '1'
+externalDocs:
+  url: https://developer.woocommerce.com/docs/apis/store-api/resources-endpoints/products/
+servers:
+  - url: https://{store}/wp-json/wc/store/v1
+    variables:
+      store:
+        default: woocommerce.com
+        description: Hostname of the WooCommerce store.
+paths:
+  /products:
+    get:
+      operationId: list_products
+      summary: List published products from the configured WooCommerce store.
+      parameters:
+        - {name: per_page, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1}}
+        - {name: search, in: query, schema: {type: string}}
+        - {name: _fields, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Page of public products.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: {type: integer}
+                    name: {type: string}
+                    slug: {type: string}
+                    permalink: {type: string}
+                    prices: {type: object}

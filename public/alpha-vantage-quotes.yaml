@@ -1,0 +1,36 @@
+openapi: 3.0.3
+info:
+  title: Alpha Vantage stock quotes
+  version: '1'
+externalDocs:
+  url: https://www.alphavantage.co/documentation/#latestprice
+servers:
+  - url: https://www.alphavantage.co
+security:
+  - ApiKey: []
+paths:
+  /query:
+    get:
+      operationId: get_stock_quote
+      summary: Get a stock quote by symbol.
+      parameters:
+        - {name: function, in: query, schema: {type: string, enum: [GLOBAL_QUOTE], default: GLOBAL_QUOTE}, required: true}
+        - {name: symbol, in: query, schema: {type: string, minLength: 1}, required: true}
+      responses:
+        '200':
+          description: Latest available quote.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Global Quote:
+                    type: object
+                    properties:
+                      01. symbol: {type: string}
+                      05. price: {type: string}
+                      06. volume: {type: string}
+                      07. latest trading day: {type: string}
+components:
+  securitySchemes:
+    ApiKey: {type: apiKey, in: query, name: apikey}
