@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: Discourse public forums
+  version: '1'
+externalDocs:
+  url: https://docs.discourse.org/
+servers:
+  - url: https://{forum}
+    variables:
+      forum:
+        default: meta.discourse.org
+        description: Hostname of the public Discourse forum.
+paths:
+  /categories.json:
+    get:
+      operationId: list_categories
+      summary: List public categories on the forum.
+      responses:
+        '200':
+          description: Visible categories.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  category_list:
+                    type: object
+                    properties:
+                      categories:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id: {type: integer}
+                            name: {type: string}
+                            slug: {type: string}
+                            topic_count: {type: integer}
+  /latest.json:
+    get:
+      operationId: list_latest_topics
+      summary: Read the latest public topics on the forum.
+      parameters:
+        - {name: page, in: query, schema: {type: integer, minimum: 0}}
+      responses:
+        '200':
+          description: Latest topics.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  topic_list:
+                    type: object
+                    properties:
+                      topics:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id: {type: integer}
+                            title: {type: string}
+                            slug: {type: string}
+                            posts_count: {type: integer}

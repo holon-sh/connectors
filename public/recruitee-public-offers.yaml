@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: Recruitee public job offers
+  version: '1'
+externalDocs:
+  url: https://docs.recruitee.com/reference/offers-1
+servers:
+  - url: https://{careersHost}/api
+    variables:
+      careersHost:
+        default: careers.tellent.com
+        description: Hostname of the Recruitee careers site.
+paths:
+  /offers/:
+    get:
+      operationId: list_offers
+      summary: List published job offers from the configured Recruitee careers site.
+      responses:
+        '200':
+          description: Public offers.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  offers:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: integer}
+                        title: {type: string}
+                        slug: {type: string}
+                        careers_url: {type: string}
+                        status: {type: string}

@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: Builder.io published content
+  version: '1'
+externalDocs:
+  url: https://www.builder.io/c/docs/content-api
+servers:
+  - url: https://cdn.builder.io/api/v3
+security:
+  - ApiKey: []
+paths:
+  /content/{model}:
+    get:
+      operationId: list_content
+      summary: List published entries from a Builder content model.
+      parameters:
+        - {name: model, in: path, required: true, schema: {type: string}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: offset, in: query, schema: {type: integer, minimum: 0}}
+        - {name: fields, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Published entries.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        name: {type: string}
+                        modelId: {type: string}
+                        data: {type: object}
+components:
+  securitySchemes:
+    ApiKey: {type: apiKey, in: query, name: apiKey}

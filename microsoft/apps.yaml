@@ -269,6 +269,10 @@ microsoft-onedrive:
   scopes:
   - Files.ReadWrite.All
   operations:
+    search_files:
+      method: get
+      path: "/drives/{drive-id}/search(q='{q}')"
+      summary: Search a drive for files, including Word documents and PowerPoint presentations.
     get_my_drive:
       method: get
       path: "/me/drive"

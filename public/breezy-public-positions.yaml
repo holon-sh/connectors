@@ -1,0 +1,31 @@
+openapi: 3.0.3
+info:
+  title: Breezy HR public positions
+  version: '1'
+externalDocs:
+  url: https://help.breezy.hr/en/articles/5307157-customizing-your-career-portal
+servers:
+  - url: https://{company}.breezy.hr
+    variables:
+      company:
+        default: breezy
+        description: Company subdomain on breezy.hr.
+paths:
+  /json:
+    get:
+      operationId: list_positions
+      summary: List published openings on the company career portal.
+      responses:
+        '200':
+          description: Published job openings.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: {type: string}
+                    name: {type: string}
+                    url: {type: string}
+                    published_date: {type: string}

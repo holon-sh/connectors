@@ -1,0 +1,70 @@
+openapi: 3.0.3
+info:
+  title: Ghost published content
+  version: '1'
+externalDocs:
+  url: https://docs.ghost.org/content-api
+servers:
+  - url: https://{publication}/ghost/api/content
+    variables:
+      publication:
+        default: demo.ghost.io
+        description: Hostname of the Ghost publication that issued the Content API key.
+security:
+  - ApiKey: []
+paths:
+  /posts/:
+    get:
+      operationId: list_posts
+      summary: Read published posts from this Ghost publication.
+      parameters:
+        - {name: limit, in: query, schema: {type: integer, minimum: 1}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1}}
+        - {name: fields, in: query, schema: {type: string}}
+        - {name: filter, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Published posts.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  posts:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        title: {type: string}
+                        slug: {type: string}
+                        url: {type: string}
+                        published_at: {type: string}
+  /tags/:
+    get:
+      operationId: list_tags
+      summary: Read tags from this Ghost publication.
+      parameters:
+        - {name: limit, in: query, schema: {type: integer, minimum: 1}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1}}
+        - {name: fields, in: query, schema: {type: string}}
+        - {name: filter, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Public tags.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tags:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        name: {type: string}
+                        slug: {type: string}
+components:
+  securitySchemes:
+    ApiKey: {type: apiKey, in: query, name: key}
