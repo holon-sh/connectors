@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: Discord public invites
+  version: "1"
+externalDocs:
+  url: https://docs.discord.com/developers/resources/invite#get-invite
+servers:
+  - url: https://discord.com/api/v10
+paths:
+  /invites/{code}:
+    get:
+      operationId: get_invite
+      summary: Preview a Discord invite and optionally include approximate member and online counts.
+      parameters:
+        - {name: code, in: path, required: true, schema: {type: string, minLength: 1}}
+        - {name: with_counts, in: query, schema: {type: boolean}}
+      responses:
+        "200":
+          description: Invite details and any requested counts.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code, type]
+                properties:
+                  code: {type: string}
+                  type: {type: integer}
+                  guild:
+                    type: object
+                    properties:
+                      id: {type: string}
+                      name: {type: string}
+                  approximate_member_count: {type: integer}
+                  approximate_presence_count: {type: integer}

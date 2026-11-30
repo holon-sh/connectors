@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: IP2Location.io public IP lookup
+  version: "1"
+externalDocs:
+  url: https://www.ip2location.io/ip2location-documentation
+servers:
+  - url: https://api.ip2location.io
+paths:
+  /:
+    get:
+      operationId: lookup_ip
+      summary: Look up location, autonomous system and proxy status for an IPv4 or IPv6 address.
+      parameters:
+        - {name: ip, in: query, required: true, schema: {type: string, minLength: 1}}
+      responses:
+        "200":
+          description: IP2Location.io keyless geolocation and network record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ip]
+                properties:
+                  ip: {type: string}
+                  country_code: {type: string}
+                  region_name: {type: string}
+                  city_name: {type: string}
+                  latitude: {type: number}
+                  longitude: {type: number}
+                  asn: {type: string}
+                  as: {type: string}
+                  is_proxy: {type: boolean}
