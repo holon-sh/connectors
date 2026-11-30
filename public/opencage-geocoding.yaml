@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: OpenCage geocoding
+  version: '1'
+externalDocs:
+  url: https://opencagedata.com/api
+servers:
+  - url: https://api.opencagedata.com/geocode/v1
+security:
+  - ApiKey: []
+paths:
+  /json:
+    get:
+      operationId: geocode
+      summary: Geocode an address or reverse geocode latitude and longitude.
+      parameters:
+        - {name: q, in: query, schema: {type: string, minLength: 1}, required: true}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: language, in: query, schema: {type: string}}
+        - {name: countrycode, in: query, schema: {type: string}}
+        - {name: no_annotations, in: query, schema: {type: integer, enum: [0, 1]}}
+      responses:
+        '200':
+          description: Matching locations. A successful query may have zero results.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: object
+                    properties:
+                      code: {type: integer}
+                      message: {type: string}
+                  total_results: {type: integer}
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        formatted: {type: string}
+                        geometry:
+                          type: object
+                          properties:
+                            lat: {type: number}
+                            lng: {type: number}
+                        components: {type: object}
+                        confidence: {type: integer}
+components:
+  securitySchemes:
+    ApiKey: {type: apiKey, in: query, name: key}
