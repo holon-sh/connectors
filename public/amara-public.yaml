@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: Amara public videos
+  version: "1"
+externalDocs:
+  url: https://apidocs.amara.org/
+servers:
+  - url: https://amara.org/api
+paths:
+  /videos/:
+    get:
+      operationId: list_videos
+      summary: List public videos and their subtitle resource URLs.
+      parameters:
+        - {name: limit, in: query, schema: {type: integer, minimum: 1}}
+        - {name: offset, in: query, schema: {type: integer, minimum: 0}}
+      responses:
+        "200":
+          description: Page of public videos.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [objects]
+                properties:
+                  meta: {type: object}
+                  objects:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        title: {type: string}
+                        primary_audio_language_code: {type: string}
+                        duration: {type: integer, nullable: true}
+                        subtitle_languages_uri: {type: string}
+                        resource_uri: {type: string}

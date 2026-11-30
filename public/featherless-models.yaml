@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: Featherless model catalog
+  version: "1"
+externalDocs:
+  url: https://featherless.ai/docs/api-reference-models
+servers:
+  - url: https://api.featherless.ai/v1
+paths:
+  /models:
+    get:
+      operationId: list_models
+      summary: Search the public model catalog and read model context limits.
+      parameters:
+        - {name: q, in: query, schema: {type: string}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1}}
+        - {name: per_page, in: query, schema: {type: integer, minimum: 1, maximum: 1000}}
+      responses:
+        "200":
+          description: Matching models and their capabilities.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  total: {type: integer}
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        model_class: {type: string}
+                        context_length: {type: integer}
+                        max_completion_tokens: {type: integer}
+                        is_gated: {type: boolean}
+                        owned_by: {type: string}
