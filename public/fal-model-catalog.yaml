@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: fal public model catalog
+  version: "1"
+externalDocs:
+  url: https://fal.ai/docs/platform-apis/v1/models
+servers:
+  - url: https://api.fal.ai
+paths:
+  /v1/models:
+    get:
+      operationId: get_model_metadata
+      summary: Look up a fal model's catalog entry by its endpoint ID.
+      parameters:
+        - {name: endpoint_id, in: query, required: true, schema: {type: string, minLength: 1}}
+      responses:
+        "200":
+          description: Matching model and its public metadata.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [models]
+                properties:
+                  models:
+                    type: array
+                    items:
+                      type: object
+                      required: [endpoint_id, metadata]
+                      properties:
+                        endpoint_id: {type: string}
+                        metadata:
+                          type: object
+                          properties:
+                            display_name: {type: string}
+                            category: {type: string}
+                            status: {type: string}
+                            model_url: {type: string}

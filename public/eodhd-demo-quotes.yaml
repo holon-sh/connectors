@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: EODHD public demo quotes
+  version: "1"
+externalDocs:
+  url: https://eodhd.com/financial-apis/live-ohlcv-stocks-api
+servers:
+  - url: https://eodhd.com/api
+paths:
+  /real-time/{ticker}:
+    get:
+      operationId: get_delayed_quote
+      summary: Read the latest delayed quote for a supported US demo ticker.
+      parameters:
+        - {name: ticker, in: path, required: true, schema: {type: string, enum: [AAPL.US, TSLA.US, VTI.US]}}
+        - {name: api_token, in: query, required: true, schema: {type: string, enum: [demo]}}
+        - {name: fmt, in: query, required: true, schema: {type: string, enum: [json]}}
+      responses:
+        "200":
+          description: Quote and trading volume for the requested security.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code, timestamp, close]
+                properties:
+                  code: {type: string}
+                  timestamp: {type: integer}
+                  open: {type: number}
+                  high: {type: number}
+                  low: {type: number}
+                  close: {type: number}
+                  previousClose: {type: number}
+                  volume: {type: integer}
