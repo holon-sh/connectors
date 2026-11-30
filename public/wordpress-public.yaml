@@ -1,0 +1,44 @@
+openapi: 3.0.3
+info:
+  title: WordPress.com public posts
+  version: "1.1"
+externalDocs:
+  url: https://developer.wordpress.com/docs/api/getting-started/
+servers:
+  - url: https://public-api.wordpress.com/rest/v1.1
+paths:
+  /sites/{site}/posts/:
+    get:
+      operationId: list_public_posts
+      summary: List published posts from a public WordPress.com or Jetpack-connected site.
+      parameters:
+        - name: site
+          in: path
+          required: true
+          description: Numeric site ID or domain.
+          schema: {type: string, minLength: 1}
+        - {name: number, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1}}
+        - {name: search, in: query, schema: {type: string}}
+        - name: fields
+          in: query
+          description: Comma-separated post fields, such as ID,title,URL.
+          schema: {type: string}
+      responses:
+        "200":
+          description: Number of matching posts and the requested page.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [found, posts]
+                properties:
+                  found: {type: integer}
+                  posts:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        ID: {type: integer}
+                        title: {type: string}
+                        URL: {type: string}
