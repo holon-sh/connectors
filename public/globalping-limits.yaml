@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: Globalping anonymous quota
+  version: "1"
+externalDocs:
+  url: https://globalping.io/docs/api.globalping.io#get-/v1/limits
+servers:
+  - url: https://api.globalping.io
+paths:
+  /v1/limits:
+    get:
+      operationId: get_limits
+      summary: Read the Globalping measurement quota for the caller's egress IP.
+      responses:
+        "200":
+          description: Allocation, remaining points, and seconds until reset.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [rateLimit]
+                properties:
+                  rateLimit:
+                    type: object
+                    required: [measurements]
+                    properties:
+                      measurements:
+                        type: object
+                        required: [create]
+                        properties:
+                          create:
+                            type: object
+                            required: [type, limit, remaining, reset]
+                            properties:
+                              type: {type: string}
+                              limit: {type: integer}
+                              remaining: {type: integer}
+                              reset: {type: integer}
