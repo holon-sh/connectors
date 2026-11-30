@@ -60,6 +60,10 @@ def page_size(p):
                      "          oneOf:\n          - type: integer\n          - type: string\n            pattern: '^[0-9]+$'\n", 1)
 
 edit("cursor_pages", lambda t: prop(t, "per_page", page_size))
+for key in ("admin_assignee_id", "team_assignee_id"):
+    edit("ticket", lambda t: prop(t, key, lambda p: p.replace("          type: string\n",
+         "          oneOf:\n          - type: string\n          - type: integer\n", 1)))
+
 for key in ("email", "email_domain"):
     edit("contact", lambda t: prop(t, key, nullable))
 
