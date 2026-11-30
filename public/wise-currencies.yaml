@@ -1,0 +1,27 @@
+openapi: 3.0.3
+info:
+  title: Wise transfer currencies
+  version: '1'
+externalDocs:
+  url: https://docs.wise.com/api-reference/currencies/currenciesget
+servers:
+  - url: https://api.wise.com/v1
+paths:
+  /currencies:
+    get:
+      operationId: list_currencies
+      summary: List supported transfer currencies and their decimal precision flags.
+      responses:
+        '200':
+          description: Currency reference data.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    code: {type: string}
+                    name: {type: string}
+                    symbol: {type: string}
+                    supportsDecimals: {type: boolean}

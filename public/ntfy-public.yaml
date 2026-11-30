@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: ntfy public subscriptions
+  version: '1'
+externalDocs:
+  url: https://docs.ntfy.sh/subscribe/api/
+servers:
+  - url: https://{host}
+    variables:
+      host:
+        default: ntfy.sh
+        description: Hostname of the ntfy server.
+paths:
+  /v1/stats:
+    get:
+      operationId: get_stats
+      summary: Read the server message count and rate.
+      responses:
+        '200':
+          description: Server-wide message count and rate.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  messages: {type: integer}
+                  messages_rate: {type: number}
+  /{topic}/json:
+    get:
+      operationId: poll_topic
+      summary: Read cached public topic events as newline-delimited JSON.
+      parameters:
+        - {name: topic, in: path, required: true, schema: {type: string}}
+        - {name: poll, in: query, schema: {type: integer, enum: [1], default: 1}, required: true}
+        - {name: since, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: One JSON event per line, or an empty response when the topic has no cached messages.
+          content:
+            application/x-ndjson: {}
