@@ -13,6 +13,7 @@ fetch() {
 
 rm -rf site
 mkdir -p "$out" .cache
+touch site/.nojekyll
 fetch "microsoftgraph/msgraph-metadata/$graph/openapi/v1.0/openapi.yaml" "microsoft-graph-$graph.yaml"
 fetch "intercom/Intercom-OpenAPI/$intercom/descriptions/2.14/api.intercom.io.yaml" "intercom-$intercom.yaml"
 ruby microsoft/build.rb ".cache/microsoft-graph-$graph.yaml" "$out"
@@ -28,3 +29,4 @@ done
 python3 google/build.py ".cache/google-$discovery" "$out"
 python3 oembed/build.py "$out"
 cp public/*.yaml "$out/"
+uv run --locked catalog/build.py site
