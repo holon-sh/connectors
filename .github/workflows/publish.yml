@@ -8,9 +8,7 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
+concurrency: pages-${{ github.ref }}
 
 jobs:
   build:
