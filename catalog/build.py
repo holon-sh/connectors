@@ -30,15 +30,8 @@ class CatalogDocument(TypedDict):
 
 
 def is_openapi_document(path: Path) -> bool:
-    try:
-        parsed: object = yaml.safe_load(path.read_bytes())
-    except OSError, yaml.YAMLError:
-        return False
-    return (
-        isinstance(parsed, dict)
-        and isinstance(parsed.get("openapi"), str)
-        and isinstance(parsed.get("info"), dict)
-    )
+    with path.open("rb") as stream:
+        return "openapi" in yaml.safe_load(stream)
 
 
 def is_visible_spec(path: Path, site_dir: Path, output_path: Path) -> bool:
