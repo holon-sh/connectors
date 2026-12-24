@@ -1,9 +1,7 @@
 require "yaml"
 require "json"
-require "set"
 
 source, out = ARGV
-GRAPH = YAML.unsafe_load_file(source)
 APPS = YAML.load_file(File.join(__dir__, "apps.yaml"))
 ORIGIN = "https://graph.microsoft.com/"
 LOGIN = "https://login.microsoftonline.com/organizations"
@@ -13,14 +11,10 @@ HEADER = <<~TEXT
   # discriminator maps, examples and the "@odata.type" requirement (Graph omits it in answers) are removed from schemas, and an OAuth 2.0 security scheme with oauth2MetadataUrl (OpenAPI 3.2) is added.
 TEXT
 
-def copy(value)
-  Marshal.load(Marshal.dump(value))
-end
-
-def strip(value, schema: false)
+def strip(value)
   case value
   when Hash
-    value.delete("examples") unless schema
+    value.delete("examples") if value.key?("schema")
     value.delete("externalDocs")
     value.delete("discriminator")
     if value["required"].is_a?(Array)
@@ -30,12 +24,14 @@ def strip(value, schema: false)
     if value["properties"].is_a?(Hash)
       value["properties"].delete_if { |_, property| property.is_a?(Hash) && property["x-ms-navigationProperty"] == true }
     end
-    value.each_value { |child| strip(child, schema: schema) }
+    value.each_value { |child| strip(child) }
   when Array
-    value.each { |child| strip(child, schema: schema) }
+    value.each { |child| strip(child) }
   end
   value
 end
+
+GRAPH = strip(YAML.unsafe_load_file(source))
 
 def references(value, found)
   case value
@@ -52,20 +48,17 @@ APPS.each do |file, app|
   app.fetch("operations").each do |name, operation|
     method, path = operation.fetch_values("method", "path")
     item = GRAPH.fetch("paths").fetch(path)
-    target = (paths["/v1.0" + path] ||= {})
-    target["parameters"] = copy(item["parameters"]) if item["parameters"] && !target.key?("parameters")
-    target[method] = strip(copy(item.fetch(method))).merge(
+    target = (paths["/v1.0" + path] ||= item.slice("parameters"))
+    target[method] = item.fetch(method).merge(
       "operationId" => name, "summary" => operation.fetch("summary"), "description" => operation.fetch("summary"),
     ).except("tags")
   end
   components = {}
   queue = references(paths, [])
-  seen = Set.new
   until queue.empty?
-    reference = queue.shift
-    next unless seen.add?(reference)
-    _, _, kind, key = reference.split("/", 4)
-    component = strip(copy(GRAPH.fetch("components").fetch(kind).fetch(key)), schema: kind == "schemas")
+    _, _, kind, key = queue.shift.split("/", 4)
+    next if components.dig(kind, key)
+    component = GRAPH.fetch("components").fetch(kind).fetch(key)
     (components[kind] ||= {})[key] = component
     references(component, queue)
   end
