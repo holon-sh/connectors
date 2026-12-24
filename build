@@ -7,19 +7,16 @@ intercom=e8272e38d51678d104daffd393b2477fd1d4eafc
 out=site/v1
 
 fetch() {
-  [[ -f .cache/$2 ]] || curl --fail --silent --show-error --location \
+  [[ -f .cache/$2 ]] || curl --fail --silent --show-error --location --remove-on-error \
     "https://raw.githubusercontent.com/$1" --output ".cache/$2"
 }
 
 rm -rf site
 mkdir -p "$out" .cache
-touch site/.nojekyll
 fetch "microsoftgraph/msgraph-metadata/$graph/openapi/v1.0/openapi.yaml" "microsoft-graph-$graph.yaml"
 fetch "intercom/Intercom-OpenAPI/$intercom/descriptions/2.14/api.intercom.io.yaml" "intercom-$intercom.yaml"
 ruby microsoft/build.rb ".cache/microsoft-graph-$graph.yaml" "$out"
 python3 intercom/build.py ".cache/intercom-$intercom.yaml" "$out/intercom.yaml"
-cp linkedin/linkedin.yaml "$out/linkedin.yaml"
-cp quickbooks/quickbooks.yaml "$out/quickbooks.yaml"
 
 discovery=a70b38f416cdfeddf7d07384783ac29bb38af88e
 mkdir -p ".cache/google-$discovery"
