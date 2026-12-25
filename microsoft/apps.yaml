@@ -1,6 +1,5 @@
 microsoft-outlook-mail:
   name: Outlook Mail
-  title: Microsoft Outlook Mail
   about: Read, search, draft, send and organize the signed-in person's Outlook mail through Microsoft Graph.
   scopes:
   - Mail.ReadWrite
@@ -100,7 +99,6 @@ microsoft-outlook-mail:
       summary: List a mail folder's child folders.
 microsoft-outlook-calendar:
   name: Outlook Calendar
-  title: Microsoft Outlook Calendar
   about: Read and manage the signed-in person's Outlook calendars and events through Microsoft Graph.
   scopes:
   - Calendars.ReadWrite
@@ -179,7 +177,6 @@ microsoft-outlook-calendar:
       summary: Suggest meeting times that work for the given attendees and constraints.
 microsoft-teams:
   name: Teams
-  title: Microsoft Teams
   about: Read and post in the signed-in person's Microsoft Teams teams, channels and chats through Microsoft Graph.
   scopes:
   - Team.ReadBasic.All
@@ -264,7 +261,6 @@ microsoft-teams:
       summary: Create an online meeting and get its join link.
 microsoft-onedrive:
   name: OneDrive
-  title: Microsoft OneDrive
   about: Browse, share and organize files in the signed-in person's OneDrive through Microsoft Graph.
   scopes:
   - Files.ReadWrite.All
@@ -331,7 +327,6 @@ microsoft-onedrive:
       summary: List a file's versions.
 microsoft-excel:
   name: Excel
-  title: Microsoft Excel
   about: Read and edit Excel workbooks stored in OneDrive or SharePoint through Microsoft Graph. A workbook is addressed by its drive id and file id.
   scopes:
   - Files.ReadWrite.All
@@ -398,7 +393,6 @@ microsoft-excel:
       summary: Close a workbook session.
 microsoft-sharepoint:
   name: SharePoint
-  title: Microsoft SharePoint
   about: Find SharePoint sites, read and edit their lists, and browse their document libraries through Microsoft Graph.
   scopes:
   - Sites.ReadWrite.All
@@ -477,7 +471,6 @@ microsoft-sharepoint:
       summary: Update a list item's column values.
 microsoft-entra-id:
   name: Microsoft Entra ID
-  title: Microsoft Entra ID
   about: Read the signed-in person's profile and direct directory memberships.
   scopes:
   - User.Read
@@ -492,7 +485,6 @@ microsoft-entra-id:
       summary: List the signed-in person's direct group, role and administrative unit memberships.
 microsoft-people:
   name: Microsoft People
-  title: Microsoft People
   about: Find people relevant to the signed-in person through Microsoft Graph.
   scopes:
   - People.Read
@@ -503,7 +495,6 @@ microsoft-people:
       summary: List people relevant to the signed-in person. Use $search to narrow by name.
 microsoft-planner:
   name: Microsoft Planner
-  title: Microsoft Planner
   about: Read the signed-in person's assigned tasks and tasks in accessible plans.
   scopes:
   - Tasks.Read
@@ -518,7 +509,6 @@ microsoft-planner:
       summary: List tasks in a plan the signed-in person can access.
 microsoft-onenote:
   name: Microsoft OneNote
-  title: Microsoft OneNote
   about: Read the signed-in person's OneNote notebooks, sections and page metadata.
   scopes:
   - Notes.Read

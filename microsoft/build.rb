@@ -76,7 +76,7 @@ APPS.each do |file, app|
   }
   document = {
     "openapi" => GRAPH.fetch("openapi"),
-    "info" => { "title" => app.fetch("title"), "version" => "v1.0", "description" => app.fetch("about") },
+    "info" => { "title" => "Microsoft #{app.fetch("name").delete_prefix("Microsoft ")}", "version" => "v1.0", "description" => app.fetch("about") },
     "servers" => [{ "url" => ORIGIN.chomp("/") }],
     "security" => [{ "microsoft" => scopes.keys }],
     "paths" => paths,
