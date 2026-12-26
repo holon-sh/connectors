@@ -7,7 +7,7 @@ intercom=e8272e38d51678d104daffd393b2477fd1d4eafc
 out=site/v1
 
 fetch() {
-  [[ -f .cache/$2 ]] || curl --fail --silent --show-error --location --remove-on-error \
+  [[ -f .cache/$2 ]] || curl --fail --silent --show-error --location --retry 3 --remove-on-error \
     "https://raw.githubusercontent.com/$1" --output ".cache/$2"
 }
 
