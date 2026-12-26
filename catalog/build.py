@@ -18,7 +18,4 @@ links = [
 ]
 catalog = site / ".well-known" / "api-catalog"
 catalog.parent.mkdir(exist_ok=True)
-catalog.write_text(
-    json.dumps({"linkset": [{"service-desc": links}]}, indent=2) + "\n",
-    encoding="utf-8",
-)
+catalog.write_text(json.dumps({"linkset": [{"service-desc": links}]}, indent=2) + "\n")
