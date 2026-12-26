@@ -7,19 +7,18 @@ intercom=e8272e38d51678d104daffd393b2477fd1d4eafc
 out=site/v1
 
 fetch() {
-  [[ -f .cache/$2 ]] || curl --fail --silent --show-error --location --retry 3 --remove-on-error \
+  [[ -f .cache/$2 ]] || curl --fail --silent --show-error --location --retry 3 --create-dirs --remove-on-error \
     "https://raw.githubusercontent.com/$1" --output ".cache/$2"
 }
 
 rm -rf site
-mkdir -p "$out" .cache
+mkdir -p "$out"
 fetch "microsoftgraph/msgraph-metadata/$graph/openapi/v1.0/openapi.yaml" "microsoft-graph-$graph.yaml"
 fetch "intercom/Intercom-OpenAPI/$intercom/descriptions/2.14/api.intercom.io.yaml" "intercom-$intercom.yaml"
 ruby microsoft/build.rb ".cache/microsoft-graph-$graph.yaml" "$out"
 python3 intercom/build.py ".cache/intercom-$intercom.yaml" "$out/intercom.yaml"
 
 discovery=a70b38f416cdfeddf7d07384783ac29bb38af88e
-mkdir -p ".cache/google-$discovery"
 for api in $(python3 -c 'import json; print(" ".join(a["discovery"] for a in json.load(open("google/apps.json")).values()))'); do
   fetch "googleapis/discovery-artifact-manager/$discovery/discoveries/$api.json" "google-$discovery/$api.json"
 done
