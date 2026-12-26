@@ -82,8 +82,7 @@ edit("help_center", "display_name", nullable)
 edit("internal_article_list_item", "id", swap("          type: string\n", "          type: integer\n"))
 edit("internal_article_list_item", "id", swap("example: '6871119'", "example: 6871119"))
 
-m = re.search(r'(      - name: contact_id\n        in: path\n        required: true\n        description: [^\n]*\n        example: \'123\'\n        schema:\n          type: )integer(\n      tags:\n      - Notes\n      - Contacts\n      operationId: createNote\n)', s)
-assert m, "createNote contact_id"
-s = s[:m.start()] + m.group(1) + "string" + m.group(2) + s[m.end():]
+s = patch(s, r"^      - name: contact_id\n(?:        .*\n)+        schema:\n          type: integer\n      tags:\n(?:      - .*\n)+      operationId: %s\n",
+          "createNote", swap("          type: integer\n", "          type: string\n"))
 
 open(out, "w").write(HEADER + s)
